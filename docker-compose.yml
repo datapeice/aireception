@@ -1,0 +1,22 @@
+services:
+  aireception_abb:
+    build: .
+    container_name: aireception_abb-app
+    env_file: .env
+    volumes:
+      - ./resources/knowledge_base.json:/app/config/knowledge_base.json
+      - ./resources/google-service.json:/app/config/google-service.json
+    depends_on:
+      - postgres
+    restart: always
+
+  postgres:
+    image: postgres:16
+    container_name: aireception_abb-postgres
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:

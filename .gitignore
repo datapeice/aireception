@@ -1,0 +1,13 @@
+.env
+resources/google-service.json
+
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+.idea/
+*.iml
+out/
+.vscode/
+
+*.log
